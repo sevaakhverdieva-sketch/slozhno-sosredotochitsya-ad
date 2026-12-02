@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Сложно сосредоточиться</title>
+    
+    <!-- Указываем, что поддерживаются обе темы, темная - основная -->
+    <meta name="color-scheme" content="dark light" />
+    
+    <!-- Подключаем стили СТРОГО в таком порядке! -->
+    <link rel="stylesheet" href="./styles/variables.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet" href="./styles/dark.css" />
+    <link rel="stylesheet" href="./styles/light.css" />
+
+    <!-- Подключение фавиконок (если файлы есть в папке images) -->
+    <link rel="icon" href="./images/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="./images/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./images/apple-touch-icon.png" />
+    
+    <script src="./scripts/script.js"></script>
+  </head>
+  
+  <body class="page">
+    <header class="header decorated-zone">
+      <!-- Блок с кнопками переключения темы (оставляем как было) -->
+      <nav class="header__theme-menu">
+        <ul class="header__theme-menu-list">
+          <li class="header__theme-menu-item">
+            <button class="header__theme-menu-button header__theme-menu-button_type_light">День</button>
+          </li>
+          <li class="header__theme-menu-item">
+            <button class="header__theme-menu-button header__theme-menu-button_active header__theme-menu-button_type_auto" disabled>Авто</button>
+          </li>
+          <li class="header__theme-menu-item">
+            <button class="header__theme-menu-button header__theme-menu-button_type_dark">Неон</button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Надпись REC (реализуем в CSS через псевдоэлемент, но можно добавить и тегом) -->
+      <span class="header__rec">REC</span>
+
+      <!-- Заголовок -->
+      <h1 class="header__title">no focus</h1>
+      
+      <!-- Декоративные уголки (позиционируем в CSS) -->
+      <span class="decorated-zone__corner top-right"></span>
+      <span class="decorated-zone__corner bottom-left"></span>
+    </header>
+
+    <main class="main">
+  
+  <!-- Секция 1: Почему так сложно сосредоточиться? -->
+  <section class="section">
+    <h2 class="section__title">Почему так сложно сосредоточиться?</h2>
+    
+    <article class="card">
+      <h3 class="card__title">Сложно сосредоточиться</h3>
+      <p class="card__text">Когда человек пытается сделать несколько дел одновременно, его мозг переключается...</p>
+      <a href="#" class="card__link">Подробнее</a>
+    </article>
+
+    <article class="card">
+      <h3 class="card__title">[Заголовок 2 карточки]</h3>
+      <p class="card__text">[Добавь текст из Figma]</p>
+    </article>
+
+    <article class="card">
+      <h3 class="card__title">[Заголовок 3 карточки]</h3>
+      <p class="card__text">[Добавь текст из Figma]</p>
+    </article>
+  </section>
+
+  <!-- Секция 2: Что делать? (Галерея картинок) -->
+  <section class="section gallery">
+    <h2 class="section__title">Что делать?</h2>
+    
+    <!-- Первая карточка с картинкой -->
+    <article class="card">
+      <img src="./images/sunset.png" alt="Закат" class="card__image" />
+      <h3 class="card__title">Дыхательные практики</h3>
+    </article>
+
+    <!-- Вторая карточка с картинкой -->
+    <article class="card">
+      <img src="./images/ice-cream.png" alt="Мороженое" class="card__image" /> <!-- Укажи правильный путь к картинке -->
+      <h3 class="card__title">[Добавь заголовок из Figma]</h3>
+    </article>
+
+    <!-- Третья карточка с картинкой -->
+    <article class="card">
+      <img src="./images/tape.png" alt="Скотч" class="card__image" /> <!-- Укажи правильный путь к картинке -->
+      <h3 class="card__title">[Добавь заголовок из Figma]</h3>
+    </article>
+  </section>
+
+  <!-- Секция 3: Чего не стоит делать? -->
+  <section class="section">
+    <h2 class="section__title">Чего не стоит делать?</h2>
+    
+    <article class="card">
+      <h3 class="card__title">[Заголовок карточки]</h3>
+      <p class="card__text">[Добавь текст из Figma]</p>
+    </article>
+    
+    <article class="card">
+      <h3 class="card__title">[Заголовок карточки]</h3>
+      <p class="card__text">[Добавь текст из Figma]</p>
+    </article>
+    
+    <article class="card">
+      <h3 class="card__title">[Заголовок карточки]</h3>
+      <p class="card__text">[Добавь текст из Figma]</p>
+    </article>
+  </section>
+
+</main>
+
+    <footer class="footer decorated-zone">
+      <h2 class="footer__title">no focus</h2>
+      <!-- Уголки в подвале -->
+      <span class="decorated-zone__corner top-right"></span>
+      <span class="decorated-zone__corner bottom-left"></span>
+    </footer>
+  </body>
+</html>

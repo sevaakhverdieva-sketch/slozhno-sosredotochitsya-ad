@@ -1,5 +1,241 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
+/* Сброс базовых отступов */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 
+body {
+  margin: 0;
+  font-family: var(--main-font);
+  color: var(--text-color);
+  background-color: var(--bg-color);
+}
+
+/* Фон страницы */
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  background-image: var(--bg-image);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed; /* Фон не скроллится */
+  background-color: var(--bg-color);
+  min-height: 100vh;
+}
+.header {
+  height: 100vh; /* Высота на весь экран */
+  min-height: 668px;
+  position: relative; /* Чтобы позиционировать уголки и REC */
+  display: grid;
+  grid-template-rows: 1fr min-content 1fr; /* Распределяем контент по высоте */
+  padding: 20px;
+}
+
+/* Заголовок */
+.header__title {
+  font-size: var(--title-size-mobile); /* На десктопе в медиазапросе поменяем на desktop */
+  color: #DB00FF; /* Фиолетовый цвет текста из Figma */
+  text-shadow: 4px 4px 0 var(--accent-color); /* Розовая тень из Figma */
+  margin: 0;
+  align-self: center; /* Ставим по центру */
+  line-height: 83%; /* ИСПРАВЛЕНО: было 1, стало 83% */
+  margin-left: -20px; /* Хитрость из макета, чтобы текст прилипал к краю */
+}
+/* Уголки */
+.decorated-zone {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  border: 1px solid var(--accent-color);
+}
+.top-right {
+  top: 10px;
+  right: 10px;
+  border-left: none;
+  border-bottom: none;
+}
+.bottom-left {
+  bottom: 10px;
+  left: 10px;
+  border-right: none;
+  border-top: none;
+}
+
+/* Надпись REC (в темной теме) */
+.header::before {
+  content: 'REC';
+  position: absolute;
+  top: 10px;
+  right: 30px; /* Сдвигаем левее уголка */
+  color: var(--accent-color);
+  text-transform: uppercase;
+  /* ... добавьте точку через ::after ... */
+}
+
+/* Скрываем REC в светлой теме */
+:root.theme-light .header::before {
+  display: none;
+}
+.main {
+  padding: 40px 20px;
+  display: grid;
+  gap: 40px;
+}
+
+/* Заголовки секций */
+.section__title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 23.4px;
+  
+  /* Добавляем фон из Rectangle 56 */
+  background-color: var(--accent-color); /* Розовый #FF0070 */
+  
+  /* Чтобы текст читался на розовом фоне, делаем его темным (цветом фона страницы) */
+  color: var(--bg-color); 
+  
+  /* Обязательно: ширина по содержимому, чтобы плашка не растягивалась на весь экран */
+  width: fit-content; 
+  
+  /* Небольшие отступы по бокам, чтобы текст не прилипал к краям плашки */
+  padding: 2px 10px; 
+  
+  margin: 0;
+  margin-bottom: 20px; /* Отступ от заголовка до карточек */
+}
+/* Заголовок внутри карточки */
+/* Контейнер карточки (добавляем, чтобы сделать две колонки) */
+.card {
+  display: grid;
+  grid-template-columns: 315px 1fr; /* Слева 315px (заголовок), справа всё остальное (текст) */
+  gap: 20px; /* Расстояние между колонками */
+  width: 100%; 
+}
+
+/* Заголовок внутри карточки */
+.card__title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 23.4px;
+  
+  background-color: var(--accent-color); /* Розовая плашка */
+  color: var(--bg-color); /* Темный текст внутри плашки */
+  
+  width: fit-content; /* Чтобы плашка была по размеру текста */
+  margin: 0;
+  padding: 0 5px; /* Небольшой отступ по бокам */
+}
+/* Стили для картинок в галерее */
+.card__image {
+  width: 100%; /* Картинка займет всю ширину своего контейнера */
+  height: 100%; /* И всю высоту */
+  object-fit: cover; /* Картинка не будет сплющиваться, а аккуратно обрежется по краям */
+  display: block;
+}
+
+/* Текст внутри карточки */
+.card__text {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 23.4px;
+  color: var(--text-color); 
+  margin: 0;
+}
+
+/* Ссылки в карточках */
+.card__link {
+  text-decoration: none;
+  color: var(--text-color);
+  text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+.card__link:hover {
+  border-bottom: 1px solid var(--text-color);
+}
+
+.card__link:focus-visible {
+  outline: 1px solid var(--text-color);
+  outline-offset: 2px;
+}
+.header__theme-menu-button {
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: var(--accent-color);
+  cursor: pointer;
+  padding: 2px 10px;
+  font-family: inherit;
+  text-transform: lowercase;
+}
+
+/* Наведение */
+.header__theme-menu-button:hover {
+  border: 1px solid var(--accent-color); /* Рамка со всех сторон */
+}
+
+/* Фокус (при навигации с клавиатуры) */
+.header__theme-menu-button:focus-visible {
+  outline: none;
+  border-bottom: 1px solid var(--accent-color); /* Только нижняя граница */
+}
+
+/* Активная кнопка */
+.header__theme-menu-button_active {
+  border: 1px solid var(--accent-color); /* Рамка */
+  pointer-events: none; /* Нельзя кликнуть */
+}
+/* Сетка для галереи */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Делаем 3 колонки */
+  gap: 20px; /* Расстояние между картинками (поправь, если найдешь в Figma) */
+  width: 100%;
+}
+
+/* Сбрасываем сетку для карточек внутри галереи, чтобы они не наследовали стили текстовых карточек */
+.gallery .card {
+  display: block; 
+  width: 100%;
+}
+
+/* Стили для картинок */
+.gallery .card__image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+/* Сам подвал */
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 768px; /* Высота из Figma */
+  padding: 20px; /* Добавим отступы, чтобы на мобилках текст не прилипал к краям */
+  position: relative; /* Для декоративных уголков */
+}
+
+/* Текст в подвале */
+.footer__title {
+  font-family: var(--main-font);
+  font-size: 157px; /* Из Figma */
+  font-weight: 700;
+  line-height: 83%;
+  color: #DB00FF; /* Фиолетовый из Figma */
+  
+  /* Тень из Figma (X: 2, Y: 2, Blur: 0) */
+  text-shadow: 2px 2px 0 var(--accent-color); 
+  
+  margin: 0;
+}
+/* Для планшетов 768px */
+@media (min-width: 768px) {
+  /* Измените отступы, размеры шрифтов, перестройте сетки */
+  .header__title {
+    font-size: 120px; /* Впишите нужное значение из макета */
+  }
+}
+
+/* Для десктопов 1024px */
+@media (min-width: 1024px) {
+  .header__title {
+    font-size: var(--title-size-desktop);
+  }
+  /* Например, меню перестраивается в строку */
 }

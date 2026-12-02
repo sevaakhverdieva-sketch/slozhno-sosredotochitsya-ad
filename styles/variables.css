@@ -2,3 +2,19 @@
   Переменные для вашего проекта
   и их переопределение под различные устройства
 */
+:root {
+  /* Картинки и цвета фона */
+  --bg-image: url('../images/dark-bg.jpg'); /* путь к темной картинке */
+  --bg-color: #000028; 
+  
+  /* Цвета текста */
+  --text-color: #f1b2ce; 
+  --accent-color: #ff0070; /* Розовый/красный акцент */
+  
+  /* Шрифты */
+  --main-font: 'IBM Plex Mono', monospace;
+  
+  /* Размеры для заголовка (clamp) */
+  --title-size-mobile: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  --title-size-desktop: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+}
